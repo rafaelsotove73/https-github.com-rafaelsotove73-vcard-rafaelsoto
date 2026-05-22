@@ -2,35 +2,43 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>Tarjeta de Contacto - Rafael Simón Soto Suárez</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
     
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #0b0f19;
+            background: linear-gradient(135deg, #0b0f19 0%, #1a1f2e 100%);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: #ffffff;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 16px;
         }
 
         /* Contenedor Principal de la Tarjeta */
         .profile-card {
-            max-width: 450px;
+            max-width: 500px;
             width: 100%;
+            margin: 0 auto;
             background-image: url('Imagen_Fondo_Card.png');
             background-size: cover;
             background-position: center;
-            border-radius: 24px;
+            border-radius: 32px;
             overflow: hidden;
             position: relative;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
         }
 
         /* Capa oscura general para dar contraste y legibilidad */
@@ -41,7 +49,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(180deg, rgba(11, 15, 25, 0.85) 0%, rgba(11, 15, 25, 0.95) 100%);
+            background: linear-gradient(135deg, rgba(11, 15, 25, 0.88) 0%, rgba(11, 15, 25, 0.96) 100%);
             z-index: 1;
         }
 
@@ -49,171 +57,285 @@
         .card-content {
             position: relative;
             z-index: 2;
-            padding: 35px 25px;
+            padding: 30px 20px;
         }
 
         /* Iniciales del Avatar */
         .avatar-initials {
-            width: 110px;
-            height: 110px;
-            background-color: #1e2530;
-            border: 4px solid rgba(255, 255, 255, 0.15);
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #1e2530 0%, #2d3748 100%);
+            border: 3px solid rgba(255, 255, 255, 0.2);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.2rem;
+            font-size: 2rem;
             font-weight: 700;
             letter-spacing: 1px;
-            margin: 0 auto 25px auto;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            margin: 0 auto 20px auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
         }
 
-        /* --- SECCIÓN DE INFORMACIÓN ALINEADA A LA IZQUIERDA --- */
-        .custom-info-section {
-            text-align: left;
-            padding-left: 10px;
-            margin-bottom: 25px;
+        .avatar-initials:hover {
+            transform: scale(1.05);
+        }
+
+        /* Nombre centrado */
+        .profile-name {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .profile-name h2 {
+            font-size: clamp(1.4rem, 5vw, 1.8rem);
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* --- SECCIÓN DE INFORMACIÓN CENTRALIZADA --- */
+        .info-section {
+            text-align: center;
+            margin-bottom: 28px;
         }
 
         .main-title {
-            font-size: 1.35rem;
-            font-weight: 500;
-            color: #ffffff;
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            font-weight: 600;
+            color: #60a5fa;
             margin-bottom: 12px;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.5px;
+            text-align: center;
         }
 
         .role-title {
-            color: #2b6cb0; 
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             font-weight: 700;
-            font-size: 1.2rem;
-            margin-bottom: 12px;
-            letter-spacing: 0.2px;
+            font-size: clamp(1rem, 4vw, 1.1rem);
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+            text-align: center;
         }
 
         .specialty-list {
-            color: #a0aec0;
-            font-size: 1rem;
+            color: #94a3b8;
+            font-size: clamp(0.85rem, 3.5vw, 0.95rem);
             font-weight: 400;
-            letter-spacing: 0.2px;
+            letter-spacing: 0.3px;
+            text-align: center;
+            line-height: 1.5;
         }
 
         .location-text {
             color: #cbd5e1;
-            font-size: 0.95rem;
+            font-size: clamp(0.85rem, 3.5vw, 0.95rem);
             margin-bottom: 25px;
+            text-align: center;
+            padding: 0 10px;
         }
 
-        /* Botón Estándar Superior */
-        .btn-custom-blue {
-            background-color: #1d4ed8;
+        /* Sección Canales Oficiales */
+        .section-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #64748b;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        /* Bloques de Enlaces de Redes - Responsive */
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .channel-link {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 12px 14px;
+            text-decoration: none;
             color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+            gap: 10px;
+        }
+
+        .channel-link:hover {
+            background: rgba(45, 55, 72, 0.85);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .channel-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .channel-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #94a3b8;
             font-weight: 600;
-            border: none;
-            padding: 14px;
-            border-radius: 12px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(29, 78, 216, 0.4);
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
         }
 
-        .btn-custom-blue:hover {
-            background-color: #2563eb;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(29, 78, 216, 0.6);
+        .channel-url {
+            font-size: 0.7rem;
+            color: #f1f5f9;
+            word-break: break-all;
+            line-height: 1.3;
         }
 
-        /* --- NUEVO BOTÓN PROMOCIONAL (DE PRODUCTO) --- */
+        .channel-icon-arrow {
+            color: #60a5fa;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .channel-link:hover .channel-icon-arrow {
+            transform: translateX(3px);
+        }
+
+        /* Separador visual */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            margin: 20px 0;
+        }
+
+        /* --- BOTÓN PROMOCIONAL (ÚNICO) --- */
         .btn-product-promo {
             background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
             color: white;
             font-weight: 600;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 16px;
-            border-radius: 14px;
+            padding: 16px 20px;
+            border-radius: 16px;
             transition: all 0.3s ease;
             box-shadow: 0 4px 20px rgba(29, 78, 216, 0.3);
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px; /* Espacio entre icono y texto */
+            gap: 12px;
+            width: 100%;
+            font-size: clamp(0.85rem, 3.5vw, 0.95rem);
         }
 
         .btn-product-promo:hover {
             background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-            color: white;
             transform: translateY(-2px);
             box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
         }
 
-        /* Etiqueta flotante "NEW" */
+        .btn-product-promo:active {
+            transform: translateY(0);
+        }
+
+        /* Etiqueta flotante "NUEVO" */
         .badge-new {
             position: absolute;
-            top: -10px;
-            right: 15px;
-            background-color: #06b6d4; /* Color Cian Eléctrico llamativo */
-            color: #0b0f19;
-            font-size: 0.65rem;
+            top: -12px;
+            right: 12px;
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: #ffffff;
+            font-size: 0.7rem;
             font-weight: 800;
             text-transform: uppercase;
-            padding: 3px 8px;
+            padding: 4px 10px;
             border-radius: 20px;
             letter-spacing: 0.5px;
             box-shadow: 0 4px 10px rgba(6, 182, 212, 0.4);
-        }
-        /* ---------------------------------------------- */
-
-        /* Sección Canales Oficiales */
-        .section-title {
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #64748b;
+            z-index: 10;
         }
 
-        /* Bloques de Enlaces de Redes */
-        .channel-link {
-            background-color: rgba(30, 41, 59, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 14px;
-            padding: 12px 16px;
-            text-decoration: none;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: all 0.2s ease;
-            backdrop-filter: blur(4px);
+        .badge-new::before {
+            content: '✨ NUEVO';
         }
 
-        .channel-link:hover {
-            background-color: rgba(45, 55, 72, 0.9);
-            border-color: rgba(255, 255, 255, 0.15);
-            color: white;
-            transform: scale(1.02);
+        /* Media Queries para pantallas muy pequeñas */
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .card-content {
+                padding: 20px 16px;
+            }
+
+            .avatar-initials {
+                width: 85px;
+                height: 85px;
+                font-size: 1.7rem;
+                margin-bottom: 16px;
+            }
+
+            .channels-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .channel-link {
+                padding: 10px 12px;
+            }
+
+            .channel-url {
+                font-size: 0.65rem;
+            }
+
+            .btn-product-promo {
+                padding: 12px 16px;
+            }
+
+            .badge-new::before {
+                content: '✨ NUEVO';
+                font-size: 0.6rem;
+            }
         }
 
-        .channel-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            color: #94a3b8;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            margin-bottom: 2px;
+        /* Ajustes para tablets y desktop pequeños */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .profile-card {
+                max-width: 550px;
+            }
+            
+            .card-content {
+                padding: 35px 30px;
+            }
         }
 
-        .channel-url {
-            font-size: 0.67rem; 
-            color: #f1f5f9;
-            word-break: break-all;
+        /* Animación suave al cargar */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .channel-icon-arrow {
-            color: #64748b;
-            font-size: 1rem;
+        .profile-card {
+            animation: fadeInUp 0.6s ease-out;
         }
     </style>
 </head>
@@ -222,81 +344,77 @@
     <div class="profile-card">
         <div class="card-content">
             
-            <div class="text-center">
-                <div class="avatar-initials">RS</div>
-                <h2 class="h4 fw-bold mb-4">Rafael Simón Soto Suárez</h2>
+            <!-- Avatar y Nombre centrados -->
+            <div class="avatar-initials">RS</div>
+            <div class="profile-name">
+                <h2>Rafael Simón Soto Suárez</h2>
             </div>
 
-            <div class="custom-info-section">
-                <div class="main-title">Automatización de Procesos & Digitalización de Datos</div>
-                <div class="role-title">Desarrollador de Software Senior</div>
-                <div class="specialty-list">Especialista en .NET • APIs • Bases de Datos</div>
+            <!-- Información profesional centrada -->
+            <div class="info-section">
+                <div class="main-title">🚀 Automatización de Procesos & Digitalización de Datos</div>
+                <div class="role-title">💻 Desarrollador de Software Senior</div>
+                <div class="specialty-list">⚙️ Especialista en .NET • APIs • Bases de Datos</div>
             </div>
 
-            <div class="text-center">
-                <p class="location-text">
-                    <span class="text-danger">📍</span> Valencia, Venezuela
-                </p>
+            <!-- Ubicación centrada -->
+            <div class="location-text">
+                📍 Valencia, Venezuela
             </div>
 
-            <div class="d-grid mb-4">
-                <button class="btn btn-custom-blue" type="button">
-                    Guardar Contacto en Agenda
-                </button>
+            <!-- Sección de enlaces -->
+            <div class="text-start mb-3">
+                <span class="section-title">📱 MEDIOS DE CONTACTO</span>
             </div>
 
-            <div class="mb-3 text-start ps-2">
-                <span class="section-title">Medios de Contactos & Informacion</span>
+            <div class="channels-grid">
+                <a href="https://rafaelsotove73.github.io/mi-cv_portafolio/" target="_blank" class="channel-link">
+                    <div class="channel-info">
+                        <div class="channel-label">Portafolio Web</div>
+                        <div class="channel-url">rafaelsotove73.github.io</div>
+                    </div>
+                    <i class="bi bi-arrow-right-short channel-icon-arrow"></i>
+                </a>
+
+                <a href="https://wa.me/584145541476" target="_blank" class="channel-link">
+                    <div class="channel-info">
+                        <div class="channel-label">WhatsApp</div>
+                        <div class="channel-url">+58 414-5541476</div>
+                    </div>
+                    <i class="bi bi-whatsapp channel-icon-arrow" style="color: #25D366;"></i>
+                </a>
+
+                <a href="https://linkedin.com/in/rafael-suarez" target="_blank" class="channel-link">
+                    <div class="channel-info">
+                        <div class="channel-label">LinkedIn</div>
+                        <div class="channel-url">linkedin.com/in/rafael-suarez</div>
+                    </div>
+                    <i class="bi bi-linkedin channel-icon-arrow" style="color: #0A66C2;"></i>
+                </a>
+
+                <a href="mailto:rafaelsotove73@gmail.com" class="channel-link">
+                    <div class="channel-info">
+                        <div class="channel-label">Correo Electrónico</div>
+                        <div class="channel-url">rafaelsotove73@gmail.com</div>
+                    </div>
+                    <i class="bi bi-envelope-fill channel-icon-arrow" style="color: #EA4335;"></i>
+                </a>
             </div>
 
-            <div class="row g-3 mb-4">
-                <div class="col-12 col-sm-6">
-                    <a href="https://rafaelsotove73.github.io/mi-cv_portafolio/" target="_blank" class="channel-link">
-                        <div>
-                            <div class="channel-label">Portafolio Web</div>
-                            <div class="channel-url">rafatelsotove73.github.io</div>
-                        </div>
-                        <i class="bi bi-arrow-right-short channel-icon-arrow"></i>
-                    </a>
-                </div>
+            <!-- Separador -->
+            <div class="divider"></div>
 
-                <div class="col-12 col-sm-6">
-                    <a href="https://wa.me/584145541476" target="_blank" class="channel-link">
-                        <div>
-                            <div class="channel-label">TELF. ó WHATSAPP</div>
-                            <div class="channel-url">0414-554 14 76</div>
-                        </div>
-                        <i class="bi bi-arrow-right-short channel-icon-arrow"></i>
-                    </a>
-                </div>
-
-                <div class="col-12 col-sm-6">
-                    <a href="https://linkedin.com/in/rafael-suarez" target="_blank" class="channel-link">
-                        <div>
-                            <div class="channel-label">LinkedIn</div>
-                            <div class="channel-url">linkedin.com/in/rafael-suarez</div>
-                        </div>
-                        <i class="bi bi-arrow-right-short channel-icon-arrow"></i>
-                    </a>
-                </div>
-
-                <div class="col-12 col-sm-6">
-                    <a href="mailto:rafaelsotove73@gmail.com" class="channel-link">
-                        <div>
-                            <div class="channel-label">Correo Electrónico</div>
-                            <div class="channel-url">rafaelsotove73@gmail.com</div>
-                        </div>
-                        <i class="bi bi-arrow-right-short channel-icon-arrow"></i>
-                    </a>
-                </div>
-            </div>
-
+            <!-- ÚNICO BOTÓN PROMOCIONAL (El botón azul claro "Guardar Contacto" fue ELIMINADO) -->
             <div class="d-grid position-relative">
-                <span class="badge-new"></span>
-                <button class="btn btn-product-promo" type="button">
+                <div class="badge-new"></div>
+                <button class="btn btn-product-promo" type="button" onclick="window.open('https://tu-app-inventario.com', '_blank')">
                     <i class="bi bi-box-seam-fill"></i> 
-                    Aplicación Inventario & Gestión de Equipos
+                    Inventario & Gestión de Equipos
                 </button>
+            </div>
+
+            <div class="text-center mt-3">
+                <small style="color: #475569; font-size: 0.65rem;">💼 Disponible para nuevos proyectos</small>
             </div>
 
         </div>
